@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMPS Design Patterns Quiz — Exam Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Back to Home">
+        <span class="brand-badge">TMPS</span>
+        <div class="brand-text">
+          <strong>Design Patterns Quiz</strong>
+          <span>Creational · Structural · Behavioral</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================== HOME / CONFIG SCREEN ===================== -->
+    <section id="homeScreen" class="screen">
+      <div class="hero card">
+        <div class="hero-content">
+          <div class="eyebrow">Professor's Exam Trainer</div>
+          <h1>Master All 24 GoF &amp; TMPS Design Patterns</h1>
+          <p class="subtitle">
+            Test yourself with single-choice, double-choice, and real code-snippet questions across
+            Creational, Structural, Behavioral patterns, and classic look-alike exam traps.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="stat-box stat-success">
+            <span class="stat-value" id="statMastered">0</span>
+            <span class="stat-label">Mastered</span>
+          </div>
+          <div class="stat-box stat-danger">
+            <span class="stat-value" id="statMissed">0</span>
+            <span class="stat-label">To Review</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-card card">
+        <div class="config-group">
+          <label class="group-label">1. Topic Scope</label>
+          <div class="chip-group" id="categoryChips">
+            <button class="chip active" data-value="all">All Patterns</button>
+            <button class="chip" data-value="creational">Lab 1: Creational</button>
+            <button class="chip" data-value="structural">Lab 2: Structural</button>
+            <button class="chip" data-value="behavioral">Lab 3: Behavioral</button>
+            <button class="chip" data-value="comparisons">Exam Traps &amp; Comparisons</button>
+            <button class="chip" data-value="code">Code Snippets Only</button>
+          </div>
+        </div>
+
+        <div class="config-row">
+          <div class="config-group">
+            <label class="group-label">2. Question Format</label>
+            <div class="chip-group" id="typeChips">
+              <button class="chip active" data-value="all">Mixed (Single &amp; Double)</button>
+              <button class="chip" data-value="single">Single Choice</button>
+              <button class="chip" data-value="double">Double Choice (Select 2)</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="group-label">3. Session Length</label>
+            <div class="chip-group" id="countChips">
+              <button class="chip" data-value="10">10</button>
+              <button class="chip active" data-value="20">20</button>
+              <button class="chip" data-value="35">35</button>
+              <button class="chip" data-value="all">All</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-row">
+          <div class="config-group">
+            <label class="group-label">4. Mode</label>
+            <div class="chip-group" id="modeChips">
+              <button class="chip active" data-value="study">Study Mode (Instant Feedback)</button>
+              <button class="chip" data-value="exam">Exam Mode (Score at End)</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="group-label">5. Options</label>
+            <div class="toggles">
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleQuestions" checked />
+                <span>Shuffle questions</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleOptions" checked />
+                <span>Shuffle choices</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-bar">
+          <div class="matching-info">
+            <span id="matchingCount">0 questions match your filters</span>
+          </div>
+          <div class="launch-buttons">
+            <button class="btn btn-secondary hidden" id="practiceMissedBtn">
+              Drill Missed (<span id="missedBtnCount">0</span>)
+            </button>
+            <button class="btn btn-ghost" id="resetProgressBtn" title="Clear saved mastered/missed stats">
+              Reset Stats
+            </button>
+            <button class="btn btn-primary" id="startQuizBtn">
+              Start Quiz →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVE QUIZ SCREEN ===================== -->
+    <section id="quizScreen" class="screen hidden">
+      <div class="quiz-hud">
+        <button class="btn btn-ghost btn-sm" id="quitQuizBtn">← Menu</button>
+        <div class="hud-pills">
+          <span class="hud-pill" id="hudProgress">1 / 20</span>
+          <span class="hud-pill hud-score" id="hudScore">Score: 0</span>
+          <span class="hud-pill hud-streak hidden" id="hudStreak">🔥 0</span>
+          <span class="hud-pill" id="hudTimer">00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <article class="question-card card">
+        <div class="q-meta">
+          <span class="badge" id="qCategoryBadge">Creational</span>
+          <span class="badge badge-type" id="qTypeBadge">Single Choice</span>
+          <span class="badge badge-code hidden" id="qCodeBadge">Code Analysis</span>
+          <span class="q-pattern-tag hidden" id="qPatternTag"></span>
+        </div>
+
+        <h2 class="q-prompt" id="qPrompt"></h2>
+
+        <div class="code-wrapper hidden" id="qCodeWrapper">
+          <div class="code-header">
+            <span>Code Snippet</span>
+            <span class="code-lang">Java / Pseudocode</span>
+          </div>
+          <pre><code id="qCode"></code></pre>
+        </div>
+
+        <div class="selection-hint" id="selectionHint"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box hidden" id="feedbackBox">
+          <div class="feedback-header" id="feedbackHeader"></div>
+          <p class="feedback-text" id="feedbackExplanation"></p>
+        </div>
+
+        <div class="q-footer">
+          <div class="kbd-hints">
+            <span><kbd>1</kbd>–<kbd>5</kbd> Select</span>
+            <span><kbd>Enter</kbd> Submit / Next</span>
+          </div>
+          <div class="q-actions">
+            <button class="btn btn-primary" id="actionBtn" disabled>Check Answer</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== RESULTS SCREEN ===================== -->
+    <section id="resultsScreen" class="screen hidden">
+      <div class="results-hero card">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <span class="score-percent" id="resPercent">0%</span>
+            <span class="score-fraction" id="resFraction">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="results-summary">
+          <div class="eyebrow" id="resModeLabel">Study Session Complete</div>
+          <h2 id="resHeadline">Solid Work!</h2>
+          <p class="subtitle" id="resSubtext"></p>
+          <div class="results-meta">
+            <span>⏱ Time: <strong id="resTime">00:00</strong></span>
+            <span>🔥 Best Streak: <strong id="resStreak">0</strong></span>
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="retryMissedSessionBtn">Retry Missed (0)</button>
+            <button class="btn btn-secondary" id="newQuizBtn">New Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card breakdown-card">
+        <h3>Performance by Lab Topic</h3>
+        <div class="breakdown-grid" id="breakdownGrid"></div>
+      </div>
+
+      <div class="review-header">
+        <h3>Answer Review</h3>
+        <div class="chip-group" id="reviewFilterChips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="wrong">Incorrect Only</button>
+          <button class="chip" data-filter="correct">Correct Only</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>TMPS Design Patterns Study Companion · Works 100% offline &amp; on GitHub Pages</span>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

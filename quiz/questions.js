@@ -1284,5 +1284,1258 @@ class TextLabel implements UiNode {
     ],
     correct: [0, 1],
     explanation: "Nail this trio! Singleton = 1 global instance. Flyweight = many **immutable** objects shared concurrently to save RAM. Object Pool = bounded pool of **mutable** objects checked out exclusively and reset on return."
+  },
+
+  // =========================================================================
+  // UML CLASS DIAGRAM RECOGNITION QUESTIONS (20 Questions)
+  // =========================================================================
+  {
+    id: "uml-cr-01",
+    category: "creational",
+    type: "single",
+    pattern: "Singleton",
+    prompt: "Which design pattern is represented by this anonymized UML class diagram?",
+    diagram: {
+      width: 460,
+      height: 175,
+      nodes: [
+        {
+          id: "s",
+          x: 70,
+          y: 24,
+          w: 265,
+          name: "AppRegistry",
+          fields: ["- static instance : AppRegistry"],
+          methods: ["- AppRegistry()", "+ static getInstance() : AppRegistry", "+ readSetting(key) : String"]
+        }
+      ],
+      edges: [
+        { from: "s", to: "s", type: "assoc", route: "self-right", label: "1", labelPos: [388, 90] }
+      ]
+    },
+    options: [
+      "Prototype",
+      "Singleton",
+      "Object Pool",
+      "Flyweight"
+    ],
+    correct: [1],
+    explanation: "The unmistakable UML signature of **Singleton**: a private constructor (`- AppRegistry()`), a private static self-referencing field (`- static instance`), a public static `getInstance()` accessor, and a self-association of multiplicity 1."
+  },
+  {
+    id: "uml-cr-02",
+    category: "creational",
+    type: "single",
+    pattern: "Factory Method",
+    prompt: "Identify the creational design pattern depicted in this UML class diagram:",
+    diagram: {
+      width: 660,
+      height: 295,
+      nodes: [
+        {
+          id: "creator",
+          x: 20,
+          y: 18,
+          w: 250,
+          stereotype: "«abstract»",
+          name: "DeliveryPlanner",
+          methods: ["+ planRoute()", "+ createUnit() : Unit*"]
+        },
+        {
+          id: "cA",
+          x: 15,
+          y: 178,
+          w: 145,
+          name: "PlannerA",
+          methods: ["+ createUnit()"]
+        },
+        {
+          id: "cB",
+          x: 178,
+          y: 178,
+          w: 145,
+          name: "PlannerB",
+          methods: ["+ createUnit()"]
+        },
+        {
+          id: "prod",
+          x: 405,
+          y: 18,
+          w: 220,
+          stereotype: "«interface»",
+          name: "Unit",
+          methods: ["+ dispatch()"]
+        },
+        {
+          id: "pA",
+          x: 375,
+          y: 178,
+          w: 128,
+          name: "UnitA",
+          methods: ["+ dispatch()"]
+        },
+        {
+          id: "pB",
+          x: 520,
+          y: 178,
+          w: 128,
+          name: "UnitB",
+          methods: ["+ dispatch()"]
+        }
+      ],
+      edges: [
+        { from: "creator", to: "prod", type: "depend", label: "uses" },
+        { from: "cA", to: "creator", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 142 },
+        { from: "cB", to: "creator", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.75, route: "ortho-v", mid: 142 },
+        { from: "pA", to: "prod", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 142 },
+        { from: "pB", to: "prod", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 142 },
+        { from: "cA", to: "pA", type: "depend", fromSide: "bottom", toSide: "bottom", waypoints: [[87, 268], [439, 268]], label: "creates", labelPos: [265, 268] }
+      ]
+    },
+    options: [
+      "Abstract Factory",
+      "Factory Method",
+      "Builder",
+      "Bridge"
+    ],
+    correct: [1],
+    explanation: "**Factory Method**: An abstract base class (`DeliveryPlanner`) defines workflow logic calling an abstract creation method (`createUnit()*`), and parallel subclasses (`PlannerA`, `PlannerB`) instantiate the matching concrete products (`UnitA`, `UnitB`)."
+  },
+  {
+    id: "uml-cr-03",
+    category: "creational",
+    type: "single",
+    pattern: "Abstract Factory",
+    prompt: "Look closely at the methods on `ThemeKit` and the two product interfaces. Which pattern is shown?",
+    diagram: {
+      width: 660,
+      height: 280,
+      nodes: [
+        {
+          id: "client",
+          x: 18,
+          y: 35,
+          w: 135,
+          name: "ClientApp",
+          fields: ["- kit : ThemeKit"],
+          methods: ["+ render()"]
+        },
+        {
+          id: "af",
+          x: 205,
+          y: 18,
+          w: 220,
+          stereotype: "«interface»",
+          name: "ThemeKit",
+          methods: ["+ makeBtn() : Btn", "+ makeInput() : Input"]
+        },
+        {
+          id: "cf1",
+          x: 180,
+          y: 175,
+          w: 130,
+          name: "LightKit",
+          methods: ["+ makeBtn()", "+ makeInput()"]
+        },
+        {
+          id: "cf2",
+          x: 325,
+          y: 175,
+          w: 130,
+          name: "DarkKit",
+          methods: ["+ makeBtn()", "+ makeInput()"]
+        },
+        {
+          id: "p1",
+          x: 495,
+          y: 24,
+          w: 145,
+          stereotype: "«interface»",
+          name: "Btn",
+          methods: ["+ draw()"]
+        },
+        {
+          id: "p2",
+          x: 495,
+          y: 140,
+          w: 145,
+          stereotype: "«interface»",
+          name: "Input",
+          methods: ["+ focus()"]
+        }
+      ],
+      edges: [
+        { from: "client", to: "af", type: "assoc" },
+        { from: "cf1", to: "af", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 140 },
+        { from: "cf2", to: "af", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.7, route: "ortho-v", mid: 140 },
+        { from: "af", to: "p1", type: "depend", fromSide: "right", toSide: "left", fromOffset: 0.35, label: "creates" },
+        { from: "af", to: "p2", type: "depend", fromSide: "right", toSide: "left", fromOffset: 0.78, route: "ortho-h", mid: 465 }
+      ]
+    },
+    options: [
+      "Factory Method",
+      "Abstract Factory",
+      "Facade",
+      "Composite"
+    ],
+    correct: [1],
+    explanation: "**Abstract Factory**: `ClientApp` uses composition (`kit : ThemeKit`), and `ThemeKit` declares multiple factory methods (`makeBtn()`, `makeInput()`) to produce a matching family of products (`LightKit` vs `DarkKit`)."
+  },
+  {
+    id: "uml-cr-04",
+    category: "creational",
+    type: "single",
+    pattern: "Builder",
+    prompt: "Which creational design pattern matches this UML diagram?",
+    diagram: {
+      width: 660,
+      height: 255,
+      nodes: [
+        {
+          id: "dir",
+          x: 18,
+          y: 32,
+          w: 165,
+          name: "RecipeRunner",
+          methods: ["+ makeStandard(m)", "+ makeDeluxe(m)"]
+        },
+        {
+          id: "b",
+          x: 235,
+          y: 16,
+          w: 195,
+          stereotype: "«interface»",
+          name: "StepAssembler",
+          methods: ["+ reset()", "+ addPartA()", "+ addPartB()"]
+        },
+        {
+          id: "cb",
+          x: 235,
+          y: 145,
+          w: 195,
+          name: "ConcreteAssembler",
+          fields: ["- result : Artifact"],
+          methods: ["+ addPartA()", "+ getResult() : Artifact"]
+        },
+        {
+          id: "prod",
+          x: 490,
+          y: 158,
+          w: 150,
+          name: "Artifact",
+          fields: ["- partA", "- partB"]
+        }
+      ],
+      edges: [
+        { from: "dir", to: "b", type: "aggregate" },
+        { from: "cb", to: "b", type: "implement", fromSide: "top", toSide: "bottom" },
+        { from: "cb", to: "prod", type: "depend", label: "builds" }
+      ]
+    },
+    options: [
+      "Prototype",
+      "Builder",
+      "Command",
+      "Interpreter"
+    ],
+    correct: [1],
+    explanation: "**Builder**: `RecipeRunner` acts as the Director driving a `StepAssembler` (Builder) interface step-by-step (`reset()`, `addPartA()`, `addPartB()`), while `ConcreteAssembler` assembles and returns the final `Artifact`."
+  },
+  {
+    id: "uml-st-01",
+    category: "structural",
+    type: "single",
+    pattern: "Adapter",
+    prompt: "Which structural pattern is represented by this UML class diagram?",
+    diagram: {
+      width: 660,
+      height: 230,
+      nodes: [
+        {
+          id: "cli",
+          x: 18,
+          y: 35,
+          w: 120,
+          name: "Client"
+        },
+        {
+          id: "tgt",
+          x: 195,
+          y: 22,
+          w: 200,
+          stereotype: "«interface»",
+          name: "ModernAPI",
+          methods: ["+ process(json : String)"]
+        },
+        {
+          id: "adp",
+          x: 195,
+          y: 132,
+          w: 200,
+          name: "Translator",
+          fields: ["- legacy : OldEngine"],
+          methods: ["+ process(json : String)"]
+        },
+        {
+          id: "old",
+          x: 455,
+          y: 132,
+          w: 185,
+          name: "OldEngine",
+          methods: ["+ runXml(xml : String)"]
+        }
+      ],
+      edges: [
+        { from: "cli", to: "tgt", type: "assoc" },
+        { from: "adp", to: "tgt", type: "implement", fromSide: "top", toSide: "bottom" },
+        { from: "adp", to: "old", type: "aggregate", label: "wraps" }
+      ]
+    },
+    options: [
+      "Proxy",
+      "Object Adapter",
+      "Decorator",
+      "Bridge"
+    ],
+    correct: [1],
+    explanation: "**Object Adapter**: `Translator` implements the interface the client expects (`ModernAPI`) while wrapping an **unrelated** class with an incompatible interface (`OldEngine.runXml`). Notice `OldEngine` does NOT implement `ModernAPI` (unlike Proxy/Decorator)."
+  },
+  {
+    id: "uml-st-02",
+    category: "structural",
+    type: "single",
+    pattern: "Bridge",
+    prompt: "Identify the structural pattern represented by these two connected inheritance hierarchies:",
+    diagram: {
+      width: 660,
+      height: 255,
+      nodes: [
+        {
+          id: "abs",
+          x: 35,
+          y: 20,
+          w: 220,
+          name: "Controller",
+          fields: ["# driver : DeviceDriver"],
+          methods: ["+ togglePower()", "+ setLevel(n)"]
+        },
+        {
+          id: "rabs",
+          x: 35,
+          y: 162,
+          w: 220,
+          name: "ProController",
+          methods: ["+ mute()", "+ setPreset(id)"]
+        },
+        {
+          id: "imp",
+          x: 370,
+          y: 20,
+          w: 235,
+          stereotype: "«interface»",
+          name: "DeviceDriver",
+          methods: ["+ isEnabled() : bool", "+ setVolume(v : int)"]
+        },
+        {
+          id: "ci1",
+          x: 345,
+          y: 162,
+          w: 135,
+          name: "DriverA",
+          methods: ["+ setVolume(v)"]
+        },
+        {
+          id: "ci2",
+          x: 502,
+          y: 162,
+          w: 135,
+          name: "DriverB",
+          methods: ["+ setVolume(v)"]
+        }
+      ],
+      edges: [
+        { from: "rabs", to: "abs", type: "inherit", fromSide: "top", toSide: "bottom" },
+        { from: "abs", to: "imp", type: "aggregate", label: "delegates" },
+        { from: "ci1", to: "imp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 132 },
+        { from: "ci2", to: "imp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 132 }
+      ]
+    },
+    options: [
+      "Bridge",
+      "Facade",
+      "Composite",
+      "Decorator"
+    ],
+    correct: [0],
+    explanation: "**Bridge**: Two independent hierarchies — Abstraction (`Controller` / `ProController`) and Implementation (`DeviceDriver` / `DriverA` / `DriverB`) — linked horizontally by composition so both can grow independently without $M \\times N$ subclassing."
+  },
+  {
+    id: "uml-st-03",
+    category: "structural",
+    type: "single",
+    pattern: "Composite",
+    prompt: "Examine the cardinality and structure of this UML diagram. Which pattern is shown?",
+    diagram: {
+      width: 640,
+      height: 270,
+      nodes: [
+        {
+          id: "cli",
+          x: 20,
+          y: 35,
+          w: 115,
+          name: "Client"
+        },
+        {
+          id: "comp",
+          x: 225,
+          y: 18,
+          w: 190,
+          stereotype: "«interface»",
+          name: "TreeNode",
+          methods: ["+ computeSize() : int"]
+        },
+        {
+          id: "leaf",
+          x: 135,
+          y: 162,
+          w: 170,
+          name: "SingleItem",
+          methods: ["+ computeSize() : int"]
+        },
+        {
+          id: "box",
+          x: 345,
+          y: 145,
+          w: 220,
+          name: "ContainerNode",
+          fields: ["- items : List<TreeNode>"],
+          methods: ["+ add(n : TreeNode)", "+ computeSize() : int"]
+        }
+      ],
+      edges: [
+        { from: "cli", to: "comp", type: "assoc" },
+        { from: "leaf", to: "comp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.32, route: "ortho-v", mid: 118 },
+        { from: "box", to: "comp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 118 },
+        { from: "box", to: "comp", type: "aggregate", fromSide: "right", toSide: "right", waypoints: [[605, 195], [605, 52]], label: "0..*", labelPos: [605, 122] }
+      ]
+    },
+    options: [
+      "Decorator",
+      "Composite",
+      "Chain of Responsibility",
+      "Mediator"
+    ],
+    correct: [1],
+    explanation: "**Composite**: Both `SingleItem` (Leaf) and `ContainerNode` (Composite) implement `TreeNode`, and `ContainerNode` aggregates `0..*` children (`List<TreeNode>`) to form a recursive tree."
+  },
+  {
+    id: "uml-st-04",
+    category: "structural",
+    type: "single",
+    pattern: "Decorator",
+    prompt: "Which structural pattern is depicted in this UML class diagram?",
+    diagram: {
+      width: 660,
+      height: 315,
+      nodes: [
+        {
+          id: "comp",
+          x: 220,
+          y: 14,
+          w: 205,
+          stereotype: "«interface»",
+          name: "Stream",
+          methods: ["+ write(bytes)"]
+        },
+        {
+          id: "core",
+          x: 55,
+          y: 122,
+          w: 180,
+          name: "FileStream",
+          methods: ["+ write(bytes)"]
+        },
+        {
+          id: "base",
+          x: 325,
+          y: 112,
+          w: 225,
+          stereotype: "«abstract»",
+          name: "BaseStreamWrapper",
+          fields: ["# wrapped : Stream"],
+          methods: ["+ write(bytes)"]
+        },
+        {
+          id: "d1",
+          x: 250,
+          y: 242,
+          w: 175,
+          name: "ZipWrapper",
+          methods: ["+ write(bytes)"]
+        },
+        {
+          id: "d2",
+          x: 455,
+          y: 242,
+          w: 175,
+          name: "CipherWrapper",
+          methods: ["+ write(bytes)"]
+        }
+      ],
+      edges: [
+        { from: "core", to: "comp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 92 },
+        { from: "base", to: "comp", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 92 },
+        { from: "base", to: "comp", type: "aggregate", fromSide: "right", toSide: "right", waypoints: [[592, 155], [592, 46]], label: "wraps 1", labelPos: [592, 100] },
+        { from: "d1", to: "base", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 218 },
+        { from: "d2", to: "base", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 218 }
+      ]
+    },
+    options: [
+      "Composite",
+      "Decorator",
+      "Proxy",
+      "Adapter"
+    ],
+    correct: [1],
+    explanation: "**Decorator**: `BaseStreamWrapper` implements `Stream` AND holds a reference to a single `Stream` (`wraps 1`), while concrete subclasses (`ZipWrapper`, `CipherWrapper`) extend it to layer extra behavior dynamically."
+  },
+  {
+    id: "uml-st-05",
+    category: "structural",
+    type: "single",
+    pattern: "Proxy",
+    prompt: "Identify the design pattern represented by this UML class diagram:",
+    diagram: {
+      width: 650,
+      height: 255,
+      nodes: [
+        {
+          id: "cli",
+          x: 20,
+          y: 35,
+          w: 120,
+          name: "Client"
+        },
+        {
+          id: "svc",
+          x: 245,
+          y: 18,
+          w: 215,
+          stereotype: "«interface»",
+          name: "DataService",
+          methods: ["+ query(sql : String)"]
+        },
+        {
+          id: "prx",
+          x: 125,
+          y: 145,
+          w: 225,
+          name: "GuardedService",
+          fields: ["- target : RealDataService"],
+          methods: ["+ checkRole()", "+ query(sql : String)"]
+        },
+        {
+          id: "real",
+          x: 420,
+          y: 155,
+          w: 200,
+          name: "RealDataService",
+          methods: ["+ query(sql : String)"]
+        }
+      ],
+      edges: [
+        { from: "cli", to: "svc", type: "assoc" },
+        { from: "prx", to: "svc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.32, route: "ortho-v", mid: 115 },
+        { from: "real", to: "svc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 115 },
+        { from: "prx", to: "real", type: "aggregate", label: "controls" }
+      ]
+    },
+    options: [
+      "Proxy",
+      "Adapter",
+      "Facade",
+      "Mediator"
+    ],
+    correct: [0],
+    explanation: "**Proxy**: Both `GuardedService` and `RealDataService` implement the same `DataService` interface, and `GuardedService` holds a direct reference to `RealDataService` to intercept calls (`checkRole()`, lazy init, or caching) before delegating."
+  },
+  {
+    id: "uml-st-06",
+    category: "structural",
+    type: "single",
+    pattern: "Facade",
+    prompt: "Which structural pattern has this distinctive fan-out UML structure?",
+    diagram: {
+      width: 650,
+      height: 245,
+      nodes: [
+        {
+          id: "cli",
+          x: 18,
+          y: 92,
+          w: 115,
+          name: "Client"
+        },
+        {
+          id: "fac",
+          x: 190,
+          y: 78,
+          w: 200,
+          name: "MediaConverter",
+          methods: ["+ convertToMp4(file)"]
+        },
+        {
+          id: "s1",
+          x: 465,
+          y: 16,
+          w: 160,
+          name: "CodecScanner",
+          methods: ["+ detect()"]
+        },
+        {
+          id: "s2",
+          x: 465,
+          y: 92,
+          w: 160,
+          name: "BitrateReader",
+          methods: ["+ readBuffer()"]
+        },
+        {
+          id: "s3",
+          x: 465,
+          y: 168,
+          w: 160,
+          name: "AudioMuxer",
+          methods: ["+ fixSync()"]
+        }
+      ],
+      edges: [
+        { from: "cli", to: "fac", type: "assoc" },
+        { from: "fac", to: "s1", type: "assoc", fromSide: "right", toSide: "left", fromOffset: 0.25 },
+        { from: "fac", to: "s2", type: "assoc", fromSide: "right", toSide: "left", fromOffset: 0.5 },
+        { from: "fac", to: "s3", type: "assoc", fromSide: "right", toSide: "left", fromOffset: 0.75 }
+      ]
+    },
+    options: [
+      "Mediator",
+      "Facade",
+      "Adapter",
+      "Observer"
+    ],
+    correct: [1],
+    explanation: "**Facade**: One-way simplification! `Client` talks to a single `MediaConverter` entry point, which coordinates multiple subsystem classes (`CodecScanner`, `BitrateReader`, `AudioMuxer`) without those subsystem classes talking back to it."
+  },
+  {
+    id: "uml-st-07",
+    category: "structural",
+    type: "single",
+    pattern: "Flyweight",
+    prompt: "Which structural pattern splits state across `SpriteInstance` and the cached `SpriteModel` shown below?",
+    diagram: {
+      width: 660,
+      height: 255,
+      nodes: [
+        {
+          id: "ctx",
+          x: 20,
+          y: 25,
+          w: 215,
+          name: "SpriteInstance",
+          fields: ["- x, y : int (extrinsic)", "- model : SpriteModel"],
+          methods: ["+ draw(canvas)"]
+        },
+        {
+          id: "fac",
+          x: 20,
+          y: 155,
+          w: 235,
+          name: "SpriteModelCache",
+          fields: ["- pool : Map<Key, SpriteModel>"],
+          methods: ["+ getModel(key) : SpriteModel"]
+        },
+        {
+          id: "fw",
+          x: 375,
+          y: 82,
+          w: 260,
+          name: "SpriteModel",
+          fields: ["- texture, mesh (immutable)"],
+          methods: ["+ render(canvas, x, y)"]
+        }
+      ],
+      edges: [
+        { from: "ctx", to: "fw", type: "assoc", fromSide: "right", toSide: "left", toOffset: 0.35, label: "shares" },
+        { from: "ctx", to: "fac", type: "depend", fromSide: "bottom", toSide: "top", label: "requests" },
+        { from: "fac", to: "fw", type: "aggregate", fromSide: "right", toSide: "left", toOffset: 0.75, label: "caches" }
+      ]
+    },
+    options: [
+      "Object Pool",
+      "Flyweight",
+      "Prototype",
+      "Proxy"
+    ],
+    correct: [1],
+    explanation: "**Flyweight**: Heavy immutable intrinsic state (`texture`, `mesh`) is cached in `SpriteModelCache` and shared by many lightweight `SpriteInstance` contexts that keep unique extrinsic state (`x, y`) outside."
+  },
+  {
+    id: "uml-bh-01",
+    category: "behavioral",
+    type: "single",
+    pattern: "Chain of Responsibility",
+    prompt: "Identify the behavioral design pattern represented by this UML diagram:",
+    diagram: {
+      width: 600,
+      height: 265,
+      nodes: [
+        {
+          id: "cli",
+          x: 20,
+          y: 35,
+          w: 115,
+          name: "Client"
+        },
+        {
+          id: "h",
+          x: 205,
+          y: 16,
+          w: 245,
+          stereotype: "«abstract»",
+          name: "RequestFilter",
+          fields: ["# next : RequestFilter"],
+          methods: ["+ setNext(f) : RequestFilter", "+ handle(req)"]
+        },
+        {
+          id: "h1",
+          x: 155,
+          y: 175,
+          w: 165,
+          name: "AuthFilter",
+          methods: ["+ handle(req)"]
+        },
+        {
+          id: "h2",
+          x: 355,
+          y: 175,
+          w: 165,
+          name: "CacheFilter",
+          methods: ["+ handle(req)"]
+        }
+      ],
+      edges: [
+        { from: "cli", to: "h", type: "assoc" },
+        { from: "h", to: "h", type: "aggregate", route: "self-right", label: "next", labelPos: [506, 72] },
+        { from: "h1", to: "h", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 148 },
+        { from: "h2", to: "h", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 148 }
+      ]
+    },
+    options: [
+      "Chain of Responsibility",
+      "Iterator",
+      "Observer",
+      "State"
+    ],
+    correct: [0],
+    explanation: "**Chain of Responsibility**: An abstract `RequestFilter` holds a self-referencing `next` link (`setNext`, `handle(req)`), allowing concrete filters to process, forward, or short-circuit requests along a chain."
+  },
+  {
+    id: "uml-bh-02",
+    category: "behavioral",
+    type: "single",
+    pattern: "Command",
+    prompt: "Which behavioral design pattern is illustrated by the UML diagram below?",
+    diagram: {
+      width: 660,
+      height: 255,
+      nodes: [
+        {
+          id: "inv",
+          x: 18,
+          y: 25,
+          w: 170,
+          name: "ToolbarButton",
+          fields: ["- action : Action"],
+          methods: ["+ onClick()"]
+        },
+        {
+          id: "cmd",
+          x: 245,
+          y: 18,
+          w: 175,
+          stereotype: "«interface»",
+          name: "Action",
+          methods: ["+ execute()", "+ undo()"]
+        },
+        {
+          id: "cc",
+          x: 225,
+          y: 145,
+          w: 215,
+          name: "SaveAction",
+          fields: ["- target : Document"],
+          methods: ["+ execute()", "+ undo()"]
+        },
+        {
+          id: "rec",
+          x: 495,
+          y: 152,
+          w: 148,
+          name: "Document",
+          methods: ["+ writeDisk()", "+ revert()"]
+        }
+      ],
+      edges: [
+        { from: "inv", to: "cmd", type: "aggregate" },
+        { from: "cc", to: "cmd", type: "implement", fromSide: "top", toSide: "bottom" },
+        { from: "cc", to: "rec", type: "assoc", label: "calls" }
+      ]
+    },
+    options: [
+      "Mediator",
+      "Command",
+      "Visitor",
+      "Memento"
+    ],
+    correct: [1],
+    explanation: "**Command**: `ToolbarButton` (Invoker) triggers an `Action` (Command) interface (`execute()` / `undo()`), decoupling the button from `Document` (Receiver) which actually executes the work."
+  },
+  {
+    id: "uml-bh-03",
+    category: "behavioral",
+    type: "single",
+    pattern: "Observer",
+    prompt: "Identify the behavioral pattern shown in this UML diagram:",
+    diagram: {
+      width: 660,
+      height: 250,
+      nodes: [
+        {
+          id: "sub",
+          x: 18,
+          y: 25,
+          w: 245,
+          name: "PriceFeed",
+          fields: ["- subs : List<PriceHook>"],
+          methods: ["+ attach(h : PriceHook)", "+ detach(h : PriceHook)", "+ broadcast()"]
+        },
+        {
+          id: "obs",
+          x: 365,
+          y: 20,
+          w: 235,
+          stereotype: "«interface»",
+          name: "PriceHook",
+          methods: ["+ onPriceChange(p : double)"]
+        },
+        {
+          id: "o1",
+          x: 335,
+          y: 158,
+          w: 142,
+          name: "ChartWidget",
+          methods: ["+ onPriceChange()"]
+        },
+        {
+          id: "o2",
+          x: 498,
+          y: 158,
+          w: 142,
+          name: "AlertBot",
+          methods: ["+ onPriceChange()"]
+        }
+      ],
+      edges: [
+        { from: "sub", to: "obs", type: "aggregate", label: "notifies *" },
+        { from: "o1", to: "obs", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 128 },
+        { from: "o2", to: "obs", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 128 }
+      ]
+    },
+    options: [
+      "Observer",
+      "Mediator",
+      "Strategy",
+      "Bridge"
+    ],
+    correct: [0],
+    explanation: "**Observer**: `PriceFeed` (Subject) maintains a list of `PriceHook` (Observer) subscribers with `attach`/`detach`/`broadcast`, pushing updates to any number of concrete observers (`ChartWidget`, `AlertBot`)."
+  },
+  {
+    id: "uml-bh-04",
+    category: "behavioral",
+    type: "single",
+    pattern: "Memento",
+    prompt: "This UML diagram shows the **Memento** pattern. What canonical GoF role does the highlighted class (`UndoStack`) play?",
+    diagram: {
+      width: 660,
+      height: 225,
+      nodes: [
+        {
+          id: "orig",
+          x: 18,
+          y: 35,
+          w: 205,
+          name: "Canvas",
+          fields: ["- pixels : byte[]"],
+          methods: ["+ save() : Snapshot", "+ restore(s : Snapshot)"]
+        },
+        {
+          id: "mem",
+          x: 265,
+          y: 125,
+          w: 165,
+          name: "Snapshot",
+          fields: ["- pixels : byte[]"],
+          methods: ["+ getData()"]
+        },
+        {
+          id: "care",
+          x: 455,
+          y: 25,
+          w: 185,
+          accent: true,
+          name: "UndoStack",
+          fields: ["- items : List<Snapshot>"],
+          methods: ["+ pushCheckpoint()", "+ undo()"]
+        }
+      ],
+      edges: [
+        { from: "orig", to: "mem", type: "depend", fromSide: "bottom", toSide: "left", route: "ortho-v", mid: 165, label: "creates", labelPos: [155, 165] },
+        { from: "care", to: "mem", type: "aggregate", fromSide: "bottom", toSide: "right", route: "ortho-v", mid: 165, label: "stores *" },
+        { from: "care", to: "orig", type: "assoc", fromSide: "left", toSide: "right", fromOffset: 0.45, toOffset: 0.35, label: "triggers" }
+      ]
+    },
+    options: [
+      "Originator",
+      "Caretaker",
+      "Invoker",
+      "Director"
+    ],
+    correct: [1],
+    explanation: "In Memento, `Canvas` is the **Originator**, `Snapshot` is the **Memento**, and `UndoStack` is the **Caretaker** — it stores the history list and triggers save/restore without inspecting or mutating the snapshot's private state."
+  },
+  {
+    id: "uml-bh-05",
+    category: "behavioral",
+    type: "single",
+    pattern: "Visitor",
+    prompt: "Notice how `accept(op)` pairs with `forCircle(c)` / `forBox(b)`. Which pattern is shown in this UML diagram?",
+    diagram: {
+      width: 660,
+      height: 270,
+      nodes: [
+        {
+          id: "vis",
+          x: 20,
+          y: 16,
+          w: 225,
+          stereotype: "«interface»",
+          name: "ShapeOp",
+          methods: ["+ forCircle(c : Circle)", "+ forBox(b : Box)"]
+        },
+        {
+          id: "cvis",
+          x: 20,
+          y: 168,
+          w: 225,
+          name: "SvgExporter",
+          methods: ["+ forCircle(c : Circle)", "+ forBox(b : Box)"]
+        },
+        {
+          id: "el",
+          x: 375,
+          y: 16,
+          w: 235,
+          stereotype: "«interface»",
+          name: "Geometry",
+          methods: ["+ accept(op : ShapeOp)"]
+        },
+        {
+          id: "e1",
+          x: 345,
+          y: 168,
+          w: 140,
+          name: "Circle",
+          methods: ["+ accept(op)"]
+        },
+        {
+          id: "e2",
+          x: 505,
+          y: 168,
+          w: 140,
+          name: "Box",
+          methods: ["+ accept(op)"]
+        }
+      ],
+      edges: [
+        { from: "cvis", to: "vis", type: "implement", fromSide: "top", toSide: "bottom" },
+        { from: "e1", to: "el", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 136 },
+        { from: "e2", to: "el", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 136 },
+        { from: "el", to: "vis", type: "depend", fromSide: "left", toSide: "right", fromOffset: 0.5, toOffset: 0.5, label: "double dispatch" }
+      ]
+    },
+    options: [
+      "Bridge",
+      "Visitor",
+      "Abstract Factory",
+      "Strategy"
+    ],
+    correct: [1],
+    explanation: "**Visitor**: Elements (`Circle`, `Box`) expose `accept(op)`, and `ShapeOp` (Visitor) defines one method per concrete element type (`forCircle`, `forBox`) — the classic Double Dispatch UML structure."
+  },
+  {
+    id: "uml-bh-06",
+    category: "behavioral",
+    type: "single",
+    pattern: "Mediator",
+    prompt: "Which behavioral design pattern coordinates `WidgetA` and `WidgetB` without any direct arrow between them?",
+    diagram: {
+      width: 660,
+      height: 265,
+      nodes: [
+        {
+          id: "med",
+          x: 20,
+          y: 18,
+          w: 230,
+          stereotype: "«interface»",
+          name: "DialogHub",
+          methods: ["+ notify(src, event)"]
+        },
+        {
+          id: "cmed",
+          x: 20,
+          y: 158,
+          w: 230,
+          name: "CheckoutHub",
+          fields: ["- wA : WidgetA", "- wB : WidgetB"],
+          methods: ["+ notify(src, event)"]
+        },
+        {
+          id: "comp",
+          x: 375,
+          y: 18,
+          w: 225,
+          stereotype: "«abstract»",
+          name: "UiControl",
+          fields: ["# hub : DialogHub"]
+        },
+        {
+          id: "c1",
+          x: 350,
+          y: 168,
+          w: 135,
+          name: "WidgetA",
+          methods: ["+ changed()"]
+        },
+        {
+          id: "c2",
+          x: 505,
+          y: 168,
+          w: 135,
+          name: "WidgetB",
+          methods: ["+ toggle()"]
+        }
+      ],
+      edges: [
+        { from: "cmed", to: "med", type: "implement", fromSide: "top", toSide: "bottom" },
+        { from: "comp", to: "med", type: "assoc", fromSide: "left", toSide: "right", label: "notifies" },
+        { from: "c1", to: "comp", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 132 },
+        { from: "c2", to: "comp", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 132 },
+        { from: "cmed", to: "c1", type: "assoc", fromSide: "right", toSide: "left", fromOffset: 0.55, label: "coordinates" }
+      ]
+    },
+    options: [
+      "Facade",
+      "Mediator",
+      "Chain of Responsibility",
+      "Composite"
+    ],
+    correct: [1],
+    explanation: "**Mediator**: Unlike Facade (one-way down into a subsystem), Mediator is bi-directional: controls notify `DialogHub`, and `CheckoutHub` coordinates updates across peer widgets (`WidgetA`, `WidgetB`) so peers stay decoupled."
+  },
+  {
+    id: "uml-cp-01",
+    category: "comparisons",
+    type: "double",
+    pattern: "Strategy vs State (Identical UML)",
+    prompt: "Exam Classic! Which TWO behavioral patterns share this **virtually identical** base UML class diagram?",
+    diagram: {
+      width: 640,
+      height: 245,
+      nodes: [
+        {
+          id: "ctx",
+          x: 20,
+          y: 25,
+          w: 225,
+          name: "Context",
+          fields: ["- current : Behavior"],
+          methods: ["+ setBehavior(b)", "+ perform()"]
+        },
+        {
+          id: "ifc",
+          x: 345,
+          y: 20,
+          w: 235,
+          stereotype: "«interface»",
+          name: "Behavior",
+          methods: ["+ execute(ctx)"]
+        },
+        {
+          id: "b1",
+          x: 320,
+          y: 155,
+          w: 138,
+          name: "ConcreteA",
+          methods: ["+ execute(ctx)"]
+        },
+        {
+          id: "b2",
+          x: 482,
+          y: 155,
+          w: 138,
+          name: "ConcreteB",
+          methods: ["+ execute(ctx)"]
+        }
+      ],
+      edges: [
+        { from: "ctx", to: "ifc", type: "aggregate", label: "delegates" },
+        { from: "b1", to: "ifc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 124 },
+        { from: "b2", to: "ifc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 124 }
+      ]
+    },
+    options: [
+      "Strategy",
+      "State",
+      "Template Method",
+      "Visitor",
+      "Memento"
+    ],
+    correct: [0, 1],
+    explanation: "**Strategy** and **State** have the exact same structural UML (`Context` delegates to a swappable interface implemented by concrete classes)! The difference is purely intent: Strategy swaps independent algorithms chosen by the client, whereas State transitions itself across lifecycle states."
+  },
+  {
+    id: "uml-cp-02",
+    category: "comparisons",
+    type: "double",
+    pattern: "UML Comparison: Decorator vs Composite & Adapter",
+    prompt: "Study this UML diagram carefully. Which TWO structural clues prove it is **Decorator** rather than **Adapter** or **Composite**?",
+    diagram: {
+      width: 650,
+      height: 300,
+      nodes: [
+        {
+          id: "ifc",
+          x: 215,
+          y: 12,
+          w: 200,
+          stereotype: "«interface»",
+          name: "Notifier",
+          methods: ["+ send(msg)"]
+        },
+        {
+          id: "core",
+          x: 55,
+          y: 118,
+          w: 170,
+          name: "EmailCore",
+          methods: ["+ send(msg)"]
+        },
+        {
+          id: "dec",
+          x: 320,
+          y: 108,
+          w: 215,
+          stereotype: "«abstract»",
+          name: "AddonBase",
+          fields: ["# inner : Notifier"],
+          methods: ["+ send(msg)"]
+        },
+        {
+          id: "a",
+          x: 250,
+          y: 232,
+          w: 165,
+          name: "SmsAddon",
+          methods: ["+ send(msg)"]
+        },
+        {
+          id: "b",
+          x: 445,
+          y: 232,
+          w: 165,
+          name: "SlackAddon",
+          methods: ["+ send(msg)"]
+        }
+      ],
+      edges: [
+        { from: "core", to: "ifc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 88 },
+        { from: "dec", to: "ifc", type: "implement", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 88 },
+        { from: "dec", to: "ifc", type: "aggregate", fromSide: "right", toSide: "right", waypoints: [[578, 150], [578, 44]], label: "1", labelPos: [578, 96] },
+        { from: "a", to: "dec", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 208 },
+        { from: "b", to: "dec", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 208 }
+      ]
+    },
+    options: [
+      "`AddonBase` both implements `Notifier` AND aggregates a single (`1`) `Notifier`, rather than a `0..*` list of children (ruling out Composite).",
+      "The wrapped object shares the exact same `Notifier` interface instead of an unrelated incompatible Adaptee class (ruling out Adapter).",
+      "`EmailCore` extends `AddonBase` directly via multiple inheritance.",
+      "`Notifier` is a concrete Singleton class with a private constructor.",
+      "It contains two separate parallel hierarchies linked by a Bridge."
+    ],
+    correct: [0, 1],
+    explanation: "Great UML reading! Multiplicity `1` (single wrappee + concrete decorator subclasses) distinguishes Decorator from Composite (`0..*` children), and wrapping the **same** `Notifier` interface distinguishes Decorator from Adapter (which wraps a different Adaptee)."
+  },
+  {
+    id: "uml-cp-03",
+    category: "comparisons",
+    type: "double",
+    pattern: "Template Method UML",
+    prompt: "Analyze this UML class diagram (`final` skeleton method + abstract italic step). Select TWO true statements about the pattern shown.",
+    diagram: {
+      width: 560,
+      height: 275,
+      nodes: [
+        {
+          id: "base",
+          x: 155,
+          y: 16,
+          w: 250,
+          stereotype: "«abstract»",
+          name: "PipelineJob",
+          methods: ["+ execute() final", "# openSource()", "# parseBody()*", "# onCompleteHook()"]
+        },
+        {
+          id: "s1",
+          x: 55,
+          y: 185,
+          w: 195,
+          name: "CsvJob",
+          methods: ["# parseBody()", "# onCompleteHook()"]
+        },
+        {
+          id: "s2",
+          x: 310,
+          y: 185,
+          w: 195,
+          name: "JsonJob",
+          methods: ["# parseBody()"]
+        }
+      ],
+      edges: [
+        { from: "s1", to: "base", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.3, route: "ortho-v", mid: 158 },
+        { from: "s2", to: "base", type: "inherit", fromSide: "top", toSide: "bottom", toOffset: 0.72, route: "ortho-v", mid: 158 }
+      ]
+    },
+    options: [
+      "It depicts the **Template Method** pattern, using inheritance to vary individual steps of a fixed algorithm skeleton.",
+      "It follows the Hollywood Principle: `PipelineJob.execute()` controls the flow and calls subclass overrides.",
+      "It uses composition to swap the entire algorithm dynamically at runtime (Strategy).",
+      "It guarantees that `CsvJob` and `JsonJob` are Singletons.",
+      "It uses double dispatch to add new operations without touching element classes."
+    ],
+    correct: [0, 1],
+    explanation: "Pure inheritance (`<|--`), a `final` invariant method (`execute()`), required abstract steps (`parseBody()*`), and optional hooks (`onCompleteHook()`) are the textbook UML signature of **Template Method** and the Hollywood Principle."
   }
 ];

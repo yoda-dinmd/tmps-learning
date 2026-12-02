@@ -105,10 +105,13 @@
     qCategoryBadge: document.getElementById("qCategoryBadge"),
     qTypeBadge: document.getElementById("qTypeBadge"),
     qCodeBadge: document.getElementById("qCodeBadge"),
+    qUmlBadge: document.getElementById("qUmlBadge"),
     qPatternTag: document.getElementById("qPatternTag"),
     qPrompt: document.getElementById("qPrompt"),
     qCodeWrapper: document.getElementById("qCodeWrapper"),
     qCode: document.getElementById("qCode"),
+    qUmlWrapper: document.getElementById("qUmlWrapper"),
+    qUmlCanvas: document.getElementById("qUmlCanvas"),
     selectionHint: document.getElementById("selectionHint"),
     optionsList: document.getElementById("optionsList"),
     feedbackBox: document.getElementById("feedbackBox"),
@@ -228,6 +231,8 @@
     return ALL_QUESTIONS.filter((q) => {
       if (config.category === "code") {
         if (!q.code) return false;
+      } else if (config.category === "diagrams") {
+        if (!q.diagram) return false;
       } else if (config.category !== "all" && q.category !== config.category) {
         return false;
       }
@@ -383,10 +388,11 @@
     el.qTypeBadge.className = `badge ${isDouble ? "badge-double" : "badge-type"}`;
 
     el.qCodeBadge.classList.toggle("hidden", !q.code);
+    el.qUmlBadge.classList.toggle("hidden", !q.diagram);
     el.qPatternTag.classList.add("hidden");
     el.qPatternTag.textContent = q.pattern;
 
-    // Prompt & Code
+    // Prompt, Code & UML Diagram
     el.qPrompt.innerHTML = formatInline(q.prompt);
     if (q.code) {
       el.qCodeWrapper.classList.remove("hidden");
@@ -394,6 +400,14 @@
     } else {
       el.qCodeWrapper.classList.add("hidden");
       el.qCode.textContent = "";
+    }
+
+    if (q.diagram && typeof window.renderUmlDiagram === "function") {
+      el.qUmlWrapper.classList.remove("hidden");
+      el.qUmlCanvas.innerHTML = window.renderUmlDiagram(q.diagram);
+    } else {
+      el.qUmlWrapper.classList.add("hidden");
+      el.qUmlCanvas.innerHTML = "";
     }
 
     el.selectionHint.textContent = isDouble
@@ -717,14 +731,21 @@
         ? `<div class="code-wrapper"><pre><code>${highlightCode(q.code)}</code></pre></div>`
         : "";
 
+      const umlHtml =
+        q.diagram && typeof window.renderUmlDiagram === "function"
+          ? `<div class="uml-wrapper"><div class="uml-canvas">${window.renderUmlDiagram(q.diagram)}</div></div>`
+          : "";
+
       div.innerHTML = `
         <div class="q-meta">
           <span class="badge ${catInfo.cls}">${catInfo.label}</span>
           <span class="badge ${q.type === "double" ? "badge-double" : "badge-type"}">${q.type === "double" ? "Double Choice" : "Single Choice"}</span>
+          ${q.diagram ? `<span class="badge badge-uml">UML Diagram</span>` : ""}
           <span class="q-pattern-tag">${escapeHtml(q.pattern)} · ${statusLabel}</span>
         </div>
         <div class="q-prompt" style="font-size:1rem;">${i + 1}. ${formatInline(q.prompt)}</div>
         ${codeHtml}
+        ${umlHtml}
         <div class="review-options">${optionsHtml}</div>
         <div class="feedback-text"><strong>Professor's Note:</strong> ${formatInline(q.explanation)}</div>
       `;

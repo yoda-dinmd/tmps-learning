@@ -33,8 +33,8 @@
           <div class="eyebrow">Professor's Exam Trainer</div>
           <h1>Master All 24 GoF &amp; TMPS Design Patterns</h1>
           <p class="subtitle">
-            Test yourself with single-choice, double-choice, and real code-snippet questions across
-            Creational, Structural, Behavioral patterns, and classic look-alike exam traps.
+            Test yourself with single-choice, double-choice, code-snippet, and anonymized UML
+            diagram recognition questions across all 24 Creational, Structural, and Behavioral patterns.
           </p>
         </div>
         <div class="stats-grid">
@@ -63,6 +63,7 @@
             <button class="chip" data-value="behavioral">Lab 3: Behavioral</button>
             <button class="chip" data-value="comparisons">Exam Traps &amp; Comparisons</button>
             <button class="chip" data-value="code">Code Snippets Only</button>
+            <button class="chip" data-value="diagrams">UML Diagrams Only</button>
           </div>
         </div>
 
@@ -151,6 +152,7 @@
           <span class="badge" id="qCategoryBadge">Creational</span>
           <span class="badge badge-type" id="qTypeBadge">Single Choice</span>
           <span class="badge badge-code hidden" id="qCodeBadge">Code Analysis</span>
+          <span class="badge badge-uml hidden" id="qUmlBadge">UML Diagram</span>
           <span class="q-pattern-tag hidden" id="qPatternTag"></span>
         </div>
 
@@ -162,6 +164,19 @@
             <span class="code-lang">Java / Pseudocode</span>
           </div>
           <pre><code id="qCode"></code></pre>
+        </div>
+
+        <div class="uml-wrapper hidden" id="qUmlWrapper">
+          <div class="uml-header">
+            <span>UML Class Diagram</span>
+            <span class="uml-legend">
+              <span>──▷ extends</span>
+              <span>╌╌▷ implements</span>
+              <span>◇─▶ aggregates</span>
+              <span>╌╌▶ uses/creates</span>
+            </span>
+          </div>
+          <div class="uml-canvas" id="qUmlCanvas"></div>
         </div>
 
         <div class="selection-hint" id="selectionHint"></div>
@@ -232,6 +247,7 @@
     <span>TMPS Design Patterns Study Companion · Works 100% offline &amp; on GitHub Pages</span>
   </footer>
 
+  <script src="uml.js"></script>
   <script src="questions.js"></script>
   <script src="app.js"></script>
 </body>

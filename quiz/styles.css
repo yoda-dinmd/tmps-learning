@@ -37,6 +37,17 @@
   --tok-num: #fb923c;
   --tok-com: #64748b;
 
+  --uml-bg: #090f1d;
+  --uml-box-bg: #152036;
+  --uml-iface-bg: #13233a;
+  --uml-box-border: #475569;
+  --uml-iface-border: #38bdf8;
+  --uml-accent-border: #f59e0b;
+  --uml-accent-bg: rgba(245, 158, 11, 0.14);
+  --uml-line: #94a3b8;
+  --uml-text: #f1f5f9;
+  --uml-muted: #94a3b8;
+
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -71,6 +82,16 @@
 
   --code-bg: #0f172a;
   --code-border: #1e293b;
+  --uml-bg: #f8fafc;
+  --uml-box-bg: #ffffff;
+  --uml-iface-bg: #f0f9ff;
+  --uml-box-border: #64748b;
+  --uml-iface-border: #0284c7;
+  --uml-accent-border: #d97706;
+  --uml-accent-bg: rgba(245, 158, 11, 0.12);
+  --uml-line: #334155;
+  --uml-text: #0f172a;
+  --uml-muted: #475569;
   --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
 }
 
@@ -525,6 +546,12 @@ body {
   color: var(--text-muted);
 }
 
+.badge-uml {
+  background: color-mix(in srgb, #38bdf8 14%, transparent);
+  color: var(--cat-creational);
+  border-color: color-mix(in srgb, #38bdf8 40%, transparent);
+}
+
 .q-pattern-tag {
   margin-left: auto;
   font-size: 0.8rem;
@@ -584,6 +611,141 @@ body {
 .tok-str  { color: var(--tok-str); }
 .tok-num  { color: var(--tok-num); }
 .tok-com  { color: var(--tok-com); font-style: italic; }
+
+/* UML Diagram Container & SVG Styles */
+.uml-wrapper {
+  background: var(--uml-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.uml-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.uml-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-weight: 500;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.uml-canvas {
+  padding: 0.85rem 0.65rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.uml-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+}
+
+.uml-box {
+  fill: var(--uml-box-bg);
+  stroke: var(--uml-box-border);
+  stroke-width: 1.5;
+}
+
+.uml-box-iface {
+  fill: var(--uml-iface-bg);
+  stroke: var(--uml-iface-border);
+}
+
+.uml-box-accent {
+  fill: var(--uml-accent-bg);
+  stroke: var(--uml-accent-border);
+  stroke-width: 2.2;
+}
+
+.uml-divider {
+  stroke: var(--uml-box-border);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.uml-stereo {
+  fill: var(--cat-creational);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.uml-title {
+  fill: var(--uml-text);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.uml-member {
+  fill: var(--uml-muted);
+  font-size: 11.2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.uml-italic {
+  font-style: italic;
+}
+
+.uml-edge {
+  fill: none;
+  stroke: var(--uml-line);
+  stroke-width: 1.5;
+}
+
+.uml-dashed {
+  stroke-dasharray: 5 4;
+}
+
+.uml-marker-hollow {
+  fill: var(--uml-bg);
+  stroke: var(--uml-line);
+  stroke-width: 1.5;
+}
+
+.uml-marker-filled {
+  fill: var(--uml-line);
+  stroke: var(--uml-line);
+  stroke-width: 1.3;
+}
+
+.uml-marker-open {
+  fill: none;
+  stroke: var(--uml-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.uml-label-bg {
+  fill: var(--uml-bg);
+  stroke: var(--border);
+  stroke-width: 0.75;
+}
+
+.uml-edge-label {
+  fill: var(--uml-text);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 .selection-hint {
   font-size: 0.84rem;
